@@ -94,11 +94,13 @@ def model_stats(rows: list[dict], alias: str, pp: dict[str, list[bool]]) -> dict
     uids = sorted(pp)
     answers = sum(len(pp[u]) for u in uids)
     k = max(len(pp[u]) for u in uids)
+    k_min = min(len(pp[u]) for u in uids)
+    k_label = str(k) if k == k_min else f"{k_min}-{k}"
     dates = sorted({str(r.get("ts", ""))[:10] or "2026-11-02" for r in rs})
     return {
         "alias": alias, "label": LABELS.get(alias, alias),
         "model_id": rs[0]["model_id"], "run_dates": dates,
-        "problems": len(uids), "answers": answers, "samples": k,
+        "problems": len(uids), "answers": answers, "samples": k, "samples_label": k_label,
         "accuracy": acc_of(pp, uids),
         "majority": sum(sum(pp[u]) * 2 > len(pp[u]) for u in uids) / len(uids),
         "all_correct": sum(all(pp[u]) for u in uids) / len(uids),
@@ -136,7 +138,7 @@ def compare(dataset: str, rng: random.Random) -> tuple[list[str], dict]:
         run = "Nov 2026" if st["run_dates"] == ["2026-11-02"] else \
               ("Dec 2026" if all(d.startswith("2026-12") for d in st["run_dates"]) else "mixed")
         lines.append(
-            f"| {st['label']} | {run} | {st['problems']} x {st['samples']} | {pct(st['accuracy'])} | "
+            f"| {st['label']} | {run} | {st['problems']} x {st['samples_label']} | {pct(st['accuracy'])} | "
             f"{pct(lo)} to {pct(hi)} | {pct(st['majority'])} | {pct(st['all_correct'])} | "
             f"{pct(st['pass_at_k'])} | ${st['cost_usd']:.2f} | ${st['cost_per_correct']:.4f} | "
             f"{st['mean_output_tokens']:,.0f} | {st['truncated']} |")

@@ -1,0 +1,430 @@
+{
+  "private": {
+    "models": {
+      "haiku45": {
+        "alias": "haiku45",
+        "label": "Claude Haiku 4.5",
+        "model_id": "claude-haiku-4-5",
+        "run_dates": [
+          "2026-12-10"
+        ],
+        "problems": 50,
+        "answers": 79,
+        "samples": 3,
+        "samples_label": "1-3",
+        "accuracy": 0.5316455696202531,
+        "majority": 0.48,
+        "all_correct": 0.46,
+        "pass_at_k": 0.54,
+        "cost_usd": 14.868043,
+        "cost_per_correct": 0.3540010238095238,
+        "mean_output_tokens": 37615.13924050633,
+        "truncated": 8,
+        "refusals": 0,
+        "ci95": [
+          0.38823529411764707,
+          0.6707317073170732
+        ]
+      },
+      "haiku": {
+        "alias": "haiku",
+        "label": "Claude Haiku 5.5",
+        "model_id": "claude-haiku-5-5",
+        "run_dates": [
+          "2026-11-02"
+        ],
+        "problems": 50,
+        "answers": 150,
+        "samples": 3,
+        "samples_label": "3",
+        "accuracy": 0.96,
+        "majority": 1.0,
+        "all_correct": 0.88,
+        "pass_at_k": 1.0,
+        "cost_usd": 0.3309587,
+        "cost_per_correct": 0.0022983243055555557,
+        "mean_output_tokens": 4386.626666666667,
+        "truncated": 0,
+        "refusals": 0,
+        "ci95": [
+          0.9266666666666666,
+          0.9866666666666667
+        ]
+      },
+      "sonnet5": {
+        "alias": "sonnet5",
+        "label": "Claude Sonnet 5",
+        "model_id": "claude-sonnet-5",
+        "run_dates": [
+          "2026-12-10"
+        ],
+        "problems": 50,
+        "answers": 80,
+        "samples": 3,
+        "samples_label": "1-3",
+        "accuracy": 0.9375,
+        "majority": 0.92,
+        "all_correct": 0.9,
+        "pass_at_k": 0.92,
+        "cost_usd": 9.11288,
+        "cost_per_correct": 0.12150506666666668,
+        "mean_output_tokens": 11366.2625,
+        "truncated": 2,
+        "refusals": 0,
+        "ci95": [
+          0.8780487804878049,
+          0.9868421052631579
+        ]
+      },
+      "sonnet": {
+        "alias": "sonnet",
+        "label": "Claude Sonnet 5.5",
+        "model_id": "claude-sonnet-5-5",
+        "run_dates": [
+          "2026-11-02"
+        ],
+        "problems": 50,
+        "answers": 150,
+        "samples": 3,
+        "samples_label": "3",
+        "accuracy": 0.96,
+        "majority": 0.96,
+        "all_correct": 0.92,
+        "pass_at_k": 1.0,
+        "cost_usd": 3.135234,
+        "cost_per_correct": 0.021772458333333335,
+        "mean_output_tokens": 2064.0,
+        "truncated": 0,
+        "refusals": 0,
+        "ci95": [
+          0.9133333333333333,
+          0.9933333333333333
+        ]
+      },
+      "opus5": {
+        "alias": "opus5",
+        "label": "Claude Opus 5",
+        "model_id": "claude-opus-5",
+        "run_dates": [
+          "2026-12-10"
+        ],
+        "problems": 50,
+        "answers": 80,
+        "samples": 3,
+        "samples_label": "1-3",
+        "accuracy": 1.0,
+        "majority": 1.0,
+        "all_correct": 1.0,
+        "pass_at_k": 1.0,
+        "cost_usd": 9.592275,
+        "cost_per_correct": 0.11990343750000002,
+        "mean_output_tokens": 4771.3,
+        "truncated": 0,
+        "refusals": 0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "opus": {
+        "alias": "opus",
+        "label": "Claude Opus 5.5",
+        "model_id": "claude-opus-5-5",
+        "run_dates": [
+          "2026-11-02"
+        ],
+        "problems": 50,
+        "answers": 150,
+        "samples": 3,
+        "samples_label": "3",
+        "accuracy": 0.9733333333333334,
+        "majority": 0.98,
+        "all_correct": 0.94,
+        "pass_at_k": 1.0,
+        "cost_usd": 5.523808,
+        "cost_per_correct": 0.037834301369863016,
+        "mean_output_tokens": 1815.1133333333332,
+        "truncated": 0,
+        "refusals": 0,
+        "ci95": [
+          0.94,
+          1.0
+        ]
+      }
+    },
+    "pairs": [
+      {
+        "predecessor": "haiku45",
+        "successor": "haiku",
+        "problems": 50,
+        "diff": 0.42835443037974685,
+        "ci95": [
+          0.290990990990991,
+          0.5757077625570777
+        ],
+        "only_predecessor": 0,
+        "only_successor": 26,
+        "separated": true
+      },
+      {
+        "predecessor": "sonnet5",
+        "successor": "sonnet",
+        "problems": 50,
+        "diff": 0.022499999999999964,
+        "ci95": [
+          -0.03476190476190477,
+          0.08536585365853655
+        ],
+        "only_predecessor": 1,
+        "only_successor": 3,
+        "separated": false
+      },
+      {
+        "predecessor": "opus5",
+        "successor": "opus",
+        "problems": 50,
+        "diff": -0.026666666666666616,
+        "ci95": [
+          -0.06000000000000005,
+          0.0
+        ],
+        "only_predecessor": 1,
+        "only_successor": 0,
+        "separated": false
+      }
+    ]
+  },
+  "math": {
+    "models": {
+      "haiku45": {
+        "alias": "haiku45",
+        "label": "Claude Haiku 4.5",
+        "model_id": "claude-haiku-4-5",
+        "run_dates": [
+          "2026-12-10"
+        ],
+        "problems": 200,
+        "answers": 200,
+        "samples": 1,
+        "samples_label": "1",
+        "accuracy": 0.935,
+        "majority": 0.935,
+        "all_correct": 0.935,
+        "pass_at_k": 0.935,
+        "cost_usd": 3.99936,
+        "cost_per_correct": 0.021386951871657754,
+        "mean_output_tokens": 3961.525,
+        "truncated": 0,
+        "refusals": 0,
+        "ci95": [
+          0.9,
+          0.965
+        ]
+      },
+      "haiku": {
+        "alias": "haiku",
+        "label": "Claude Haiku 5.5",
+        "model_id": "claude-haiku-5-5",
+        "run_dates": [
+          "2026-11-02"
+        ],
+        "problems": 200,
+        "answers": 200,
+        "samples": 1,
+        "samples_label": "1",
+        "accuracy": 0.985,
+        "majority": 0.985,
+        "all_correct": 0.985,
+        "pass_at_k": 0.985,
+        "cost_usd": 0.1020589,
+        "cost_per_correct": 0.0005180654822335025,
+        "mean_output_tokens": 980.265,
+        "truncated": 0,
+        "refusals": 0,
+        "ci95": [
+          0.965,
+          1.0
+        ]
+      },
+      "sonnet5": {
+        "alias": "sonnet5",
+        "label": "Claude Sonnet 5",
+        "model_id": "claude-sonnet-5",
+        "run_dates": [
+          "2026-12-10"
+        ],
+        "problems": 200,
+        "answers": 200,
+        "samples": 1,
+        "samples_label": "1",
+        "accuracy": 0.98,
+        "majority": 0.98,
+        "all_correct": 0.98,
+        "pass_at_k": 0.98,
+        "cost_usd": 2.666408,
+        "cost_per_correct": 0.013604122448979593,
+        "mean_output_tokens": 1293.28,
+        "truncated": 0,
+        "refusals": 0,
+        "ci95": [
+          0.96,
+          0.995
+        ]
+      },
+      "sonnet": {
+        "alias": "sonnet",
+        "label": "Claude Sonnet 5.5",
+        "model_id": "claude-sonnet-5-5",
+        "run_dates": [
+          "2026-11-02"
+        ],
+        "problems": 200,
+        "answers": 200,
+        "samples": 1,
+        "samples_label": "1",
+        "accuracy": 1.0,
+        "majority": 1.0,
+        "all_correct": 1.0,
+        "pass_at_k": 1.0,
+        "cost_usd": 1.064768,
+        "cost_per_correct": 0.00532384,
+        "mean_output_tokens": 492.06,
+        "truncated": 0,
+        "refusals": 0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "opus5": {
+        "alias": "opus5",
+        "label": "Claude Opus 5",
+        "model_id": "claude-opus-5",
+        "run_dates": [
+          "2026-12-10"
+        ],
+        "problems": 200,
+        "answers": 200,
+        "samples": 1,
+        "samples_label": "1",
+        "accuracy": 0.995,
+        "majority": 0.995,
+        "all_correct": 0.995,
+        "pass_at_k": 0.995,
+        "cost_usd": 4.047045,
+        "cost_per_correct": 0.02033690954773869,
+        "mean_output_tokens": 769.485,
+        "truncated": 0,
+        "refusals": 0,
+        "ci95": [
+          0.985,
+          1.0
+        ]
+      },
+      "opus": {
+        "alias": "opus",
+        "label": "Claude Opus 5.5",
+        "model_id": "claude-opus-5-5",
+        "run_dates": [
+          "2026-11-02"
+        ],
+        "problems": 200,
+        "answers": 200,
+        "samples": 1,
+        "samples_label": "1",
+        "accuracy": 1.0,
+        "majority": 1.0,
+        "all_correct": 1.0,
+        "pass_at_k": 1.0,
+        "cost_usd": 2.793276,
+        "cost_per_correct": 0.01396638,
+        "mean_output_tokens": 657.995,
+        "truncated": 0,
+        "refusals": 0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "fable52": {
+        "alias": "fable52",
+        "label": "Claude Fable 5.2",
+        "model_id": "claude-fable-5-2",
+        "run_dates": [
+          "2026-12-10"
+        ],
+        "problems": 200,
+        "answers": 200,
+        "samples": 1,
+        "samples_label": "1",
+        "accuracy": 1.0,
+        "majority": 1.0,
+        "all_correct": 1.0,
+        "pass_at_k": 1.0,
+        "cost_usd": 4.974432,
+        "cost_per_correct": 0.02487216,
+        "mean_output_tokens": 581.48,
+        "truncated": 0,
+        "refusals": 0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "pairs": [
+      {
+        "predecessor": "haiku45",
+        "successor": "haiku",
+        "problems": 200,
+        "diff": 0.04999999999999993,
+        "ci95": [
+          0.015000000000000013,
+          0.08999999999999997
+        ],
+        "only_predecessor": 3,
+        "only_successor": 13,
+        "separated": true
+      },
+      {
+        "predecessor": "sonnet5",
+        "successor": "sonnet",
+        "problems": 200,
+        "diff": 0.020000000000000018,
+        "ci95": [
+          0.0050000000000000044,
+          0.040000000000000036
+        ],
+        "only_predecessor": 0,
+        "only_successor": 4,
+        "separated": true
+      },
+      {
+        "predecessor": "opus5",
+        "successor": "opus",
+        "problems": 200,
+        "diff": 0.0050000000000000044,
+        "ci95": [
+          0.0,
+          0.015000000000000013
+        ],
+        "only_predecessor": 0,
+        "only_successor": 1,
+        "separated": false
+      },
+      {
+        "predecessor": "opus",
+        "successor": "fable52",
+        "problems": 200,
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "only_predecessor": 0,
+        "only_successor": 0,
+        "separated": false
+      }
+    ]
+  }
+}
