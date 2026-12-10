@@ -294,22 +294,34 @@ def _list_equal(a: str, b: str) -> bool:
 # --------------------------------------------------------------------------- #
 # public API
 # --------------------------------------------------------------------------- #
-# "x = 5" inside \boxed{} when the reference is just "5": a single variable name
-# followed by "=" is restated, not part of the answer
-_LEAD_VAR_EQ = re.compile(r"^\s*\$?\s*[a-zA-Z](?:_\{?\w+\}?)?\s*=\s*(?!=)")
+# "x = 5", "CE = 5/2", "R(x) = ...", "p(8) = ...", "\mathbf{c} = ..." inside \boxed{}
+# when the reference has no "=": the name on the left is restated, not part of the
+# answer. The left side must be a bare name (letters, an optional subscript or
+# argument list, or a one-letter \command{}), so "2x = 10" is still graded as written.
+_LEAD_NAME_EQ = re.compile(
+    r"^\s*\$?\s*(?:\\[a-zA-Z]+\{[a-zA-Z]\}|[a-zA-Z]{1,3}(?:_\{?\w+\}?)?(?:\([^()=]*\))?)"
+    r"\s*=\s*(?!=)"
+)
+# markdown emphasis that leaks into the box ("C, E**") and degree signs
+_TRAILING_MD = re.compile(r"^[*_\s]+|[*_\s]+$")
+_DEGREE = re.compile(r"\u00b0|\\degree\b|\^\{?\\circ\}?")
 
 
 def _strip_leading_var(extracted: str, ref: str) -> str:
     if "=" in ref:
         return extracted
-    m = _LEAD_VAR_EQ.match(extracted)
+    m = _LEAD_NAME_EQ.match(extracted)
     return extracted[m.end():].strip() if m else extracted
+
+
+def _clean_extracted(extracted: str) -> str:
+    return _DEGREE.sub("", _TRAILING_MD.sub("", extracted)).strip()
 
 
 def grade(model_output: str, reference: str) -> Verdict:
     extracted = extract_answer(model_output)
     ref = str(reference).strip()
-    extracted = _strip_leading_var(extracted, ref)
+    extracted = _strip_leading_var(_clean_extracted(extracted), ref)
 
     if normalize(extracted) == normalize(ref) and normalize(ref) != "":
         return Verdict(True, "exact", extracted, normalize(ref))
