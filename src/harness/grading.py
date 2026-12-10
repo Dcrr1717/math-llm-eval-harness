@@ -294,9 +294,22 @@ def _list_equal(a: str, b: str) -> bool:
 # --------------------------------------------------------------------------- #
 # public API
 # --------------------------------------------------------------------------- #
+# "x = 5" inside \boxed{} when the reference is just "5": a single variable name
+# followed by "=" is restated, not part of the answer
+_LEAD_VAR_EQ = re.compile(r"^\s*\$?\s*[a-zA-Z](?:_\{?\w+\}?)?\s*=\s*(?!=)")
+
+
+def _strip_leading_var(extracted: str, ref: str) -> str:
+    if "=" in ref:
+        return extracted
+    m = _LEAD_VAR_EQ.match(extracted)
+    return extracted[m.end():].strip() if m else extracted
+
+
 def grade(model_output: str, reference: str) -> Verdict:
     extracted = extract_answer(model_output)
     ref = str(reference).strip()
+    extracted = _strip_leading_var(extracted, ref)
 
     if normalize(extracted) == normalize(ref) and normalize(ref) != "":
         return Verdict(True, "exact", extracted, normalize(ref))

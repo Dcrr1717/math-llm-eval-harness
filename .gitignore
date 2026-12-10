@@ -24,3 +24,7 @@ data/hf_cache/
 # os
 .DS_Store
 Thumbs.db
+
+# local re-grade backups and run logs
+results/raw/*.pre-regrade
+results/logs/

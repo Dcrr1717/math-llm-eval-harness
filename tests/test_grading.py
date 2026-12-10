@@ -99,6 +99,19 @@ def test_grade_text_units_in_answer():
     assert not grade(r"\boxed{\text{C}}", r"\text{E}").correct
 
 
+# Claude 4.x / Opus 5 restate the variable inside the box: \boxed{x = 5}. Seen in the
+# December 2026 generation comparison; without this fix the grader penalised the
+# older models for notation, not mathematics.
+def test_grade_leading_variable_assignment():
+    assert grade(r"\boxed{x = 5}", "5").correct
+    assert grade(r"$$\boxed{x = 8}$$", "8").correct
+    assert grade(r"\boxed{a_1 = \frac{1}{2}}", "1/2").correct
+    # only a bare variable is dropped, and only when the reference has no "="
+    assert not grade(r"\boxed{x = 5}", "6").correct
+    assert not grade(r"\boxed{2x = 10}", "5").correct
+    assert grade(r"\boxed{y = 2x + 1}", "y = 2x + 1").correct
+
+
 def test_grade_real_errors_stay_wrong():
     assert not grade(r"\boxed{1043}", "1041").correct
     assert not grade(r"\boxed{-1}", "-1,2").correct
