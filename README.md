@@ -158,11 +158,14 @@ pass@k are per problem).
 | Claude Sonnet 5.5 | Nov | 96.0% | 91.3 to 99.3% | 96.0% | 0 | $3.14 | $0.0218 | 2,064 |
 | Claude Opus 5 | Dec | 100.0% | 100 to 100% | 100.0% | 0 | $9.59 | $0.120 | 4,771 |
 | Claude Opus 5.5 | Nov | 97.3% | 94.0 to 100% | 98.0% | 0 | $5.52 | $0.0378 | 1,815 |
+| Claude Fable 5.2 | Dec | 100.0% | 100 to 100% | 100.0% | 0 | $3.63 | $0.0725 | 1,787 |
 
-Paired differences: Haiku +42.8 pp (+29.1 to +57.6; 26 problems only Haiku 5.5
-solves, none the other way), Sonnet +2.2 pp (-3.5 to +8.5, not separated), Opus
+Paired differences: Haiku +42.8 pp (+29.0 to +57.4; 26 problems only Haiku 5.5
+solves, none the other way), Sonnet +2.2 pp (-3.4 to +8.5, not separated), Opus
 -2.7 pp (-6.0 to 0.0, not separated: Opus 5 solved all 80 answers, Opus 5.5 missed 4
-of 150).
+of 150). Fable 5.2 (one answer on all 50 problems, run last) vs Opus 5.5: +2.7 pp
+(0.0 to +6.0, not separated; the one problem Opus 5.5 missed by majority, Fable 5.2
+solves); vs Opus 5: 0.0 pp on the same 50 problems, both 50 of 50.
 
 What separates the generations, and what does not:
 
@@ -180,8 +183,10 @@ What separates the generations, and what does not:
   this level.** All three are at or near the ceiling; Opus 5 even scored 100% on the
   private set. What changed between Opus 5 and 5.5 is price ($5/$25 to $4/$20 per
   MTok) and output length (4.8k to 1.8k tokens per private answer), so the cost per
-  correct answer fell by two thirds. Fable 5.2 buys nothing here: same 200/200 at
-  1.8x the price of Opus 5.5. Separating these three needs harder material; the proof
+  correct answer fell by two thirds. Fable 5.2 buys nothing here: same 200/200 on
+  MATH and 50/50 on the private set, at 1.8x the price of Opus 5.5 (its private
+  answers are as short as Opus 5.5's, 1.8k tokens, so the cost per correct answer is
+  about 2x). Separating these three needs harder material; the proof
   benchmark in `llm-math-proof-eval` does separate Opus 5 from Opus 5.5.
 - **Grading matters at this resolution.** Three grader fixes were needed before the
   older models were compared fairly (restated names such as `\boxed{CE = 5/2}`,
@@ -195,8 +200,8 @@ What separates the generations, and what does not:
   give; both public sets are saturated for the top tier, so they measure cost, not
   capability, there.
 
-The December runs cost $49.15 at list prices (MATH Level 5 $15.55, private set
-$33.57 of which $10.20 are the second and third answers on the first 15 problems from
+The December runs cost $52.78 at list prices (MATH Level 5 $15.55, private set
+$37.20 of which $10.20 are the second and third answers on the first 15 problems from
 a 3-sample run stopped for budget, smoke test $0.03), computed from the API-reported
 usage of every call.
 

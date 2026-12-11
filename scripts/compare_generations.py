@@ -34,7 +34,7 @@ LABELS = {
 ORDER = ["haiku45", "haiku", "sonnet46", "sonnet5", "sonnet", "opus48", "opus5", "opus", "fable52"]
 # predecessor -> successor, same tier
 PAIRS = [("haiku45", "haiku"), ("sonnet46", "sonnet5"), ("sonnet5", "sonnet"),
-         ("opus48", "opus5"), ("opus5", "opus"), ("opus", "fable52")]
+         ("opus48", "opus5"), ("opus5", "opus"), ("opus", "fable52"), ("opus5", "fable52")]
 B = 10_000
 SEED = 20261210
 
@@ -146,9 +146,9 @@ def compare(dataset: str, rng: random.Random) -> tuple[list[str], dict]:
     pairs_out = []
     lines += ["", "Paired comparison (same problems; the difference is successor minus "
                   "predecessor, resampling problems):", "",
-              "| Predecessor | Successor | Accuracy difference | 95% CI of difference | "
+              "| Predecessor | Successor | Common problems | Accuracy difference | 95% CI of difference | "
               "Problems only predecessor solves | Problems only successor solves | Separated? |",
-              "|---|---|---|---|---|---|---|"]
+              "|---|---|---|---|---|---|---|---|"]
     for a, b in PAIRS:
         if a not in pp_all or b not in pp_all:
             continue
@@ -165,7 +165,7 @@ def compare(dataset: str, rng: random.Random) -> tuple[list[str], dict]:
         pairs_out.append({"predecessor": a, "successor": b, "problems": len(uids),
                           "diff": d, "ci95": [lo, hi], "only_predecessor": only_a,
                           "only_successor": only_b, "separated": sep == "yes"})
-        lines.append(f"| {LABELS[a]} | {LABELS[b]} | {100 * d:+.1f} pp | "
+        lines.append(f"| {LABELS[a]} | {LABELS[b]} | {len(uids)} | {100 * d:+.1f} pp | "
                      f"{100 * lo:+.1f} to {100 * hi:+.1f} pp | {only_a} | {only_b} | {sep} |")
     lines.append("")
     return lines, {"models": stats, "pairs": pairs_out}
