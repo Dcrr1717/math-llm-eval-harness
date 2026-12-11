@@ -4,22 +4,32 @@
 # and are used only to turn the EXACT token counts returned by the API into a
 # dollar estimate — so the estimate is only as correct as these numbers.
 #
-# Prices verified 2026-10-30 against https://platform.claude.com/docs/en/about-claude/pricing
+# Prices verified 2026-12-10 against https://platform.claude.com/docs/en/about-claude/pricing
 # (base input / output, standard tier). Re-check before trusting the cost column if
 # that page changes. The token counts themselves are exact (from response.usage).
 #
-# Thinking is on by default for all three models and thinking tokens are billed as
-# output tokens; they also count toward `max_tokens`, so it is sized for thinking plus
-# the answer (a cap sized for the answer alone truncates replies).
+# Thinking tokens are billed as output tokens and count toward `max_tokens`, so it is
+# sized for thinking plus the answer (a cap sized for the answer alone truncates replies).
+#
+# `thinking` says how the harness turns thinking on for that model, so every model is
+# evaluated with thinking enabled whatever its API default is:
+#   default  - omit the parameter; the model thinks adaptively on its own
+#              (all Claude 5 / 5.5 / Fable models)
+#   adaptive - send {type: adaptive} explicitly (Claude 4.6 - 4.8 think only when asked)
+#   budget   - send {type: enabled, budget_tokens: max_tokens - 4000} (Claude 4.5 models,
+#              which predate adaptive thinking; the API requires budget_tokens < max_tokens)
+# `effort` is left at each model's default, as in the November runs.
 #
 # Aliases (left column) are what you pass to `--models`, e.g. --models opus,haiku.
 
+# ---- Claude 5.5 generation (November 2026 baseline) ----
 opus:
   id: claude-opus-5-5
   label: "Claude Opus 5.5"
   price_in_per_mtok: 4.00
   price_out_per_mtok: 20.00
   max_tokens: 16000
+  thinking: default
 
 sonnet:
   id: claude-sonnet-5-5
@@ -27,6 +37,7 @@ sonnet:
   price_in_per_mtok: 2.00
   price_out_per_mtok: 10.00
   max_tokens: 16000
+  thinking: default
 
 haiku:
   id: claude-haiku-5-5
@@ -34,3 +45,55 @@ haiku:
   price_in_per_mtok: 0.10      # prompts <= 100K tokens; $0.50 above (never hit here)
   price_out_per_mtok: 0.50     # prompts <= 100K tokens; $2.50 above
   max_tokens: 16000
+  thinking: default
+
+# ---- Frontier tier (added December 2026) ----
+fable52:
+  id: claude-fable-5-2
+  label: "Claude Fable 5.2"
+  price_in_per_mtok: 8.00
+  price_out_per_mtok: 40.00
+  max_tokens: 16000
+  thinking: default            # always on; budget_tokens is rejected
+
+# ---- Predecessors, same tier one generation back (added December 2026) ----
+opus5:
+  id: claude-opus-5
+  label: "Claude Opus 5"
+  price_in_per_mtok: 5.00
+  price_out_per_mtok: 25.00
+  max_tokens: 16000
+  thinking: default
+
+sonnet5:
+  id: claude-sonnet-5
+  label: "Claude Sonnet 5"
+  price_in_per_mtok: 2.00
+  price_out_per_mtok: 10.00
+  max_tokens: 16000
+  thinking: default
+
+haiku45:
+  id: claude-haiku-4-5
+  label: "Claude Haiku 4.5"
+  price_in_per_mtok: 1.00
+  price_out_per_mtok: 5.00
+  max_tokens: 16000
+  thinking: budget             # pre-adaptive model: budget_tokens = max_tokens - 4000
+
+# ---- Two generations back (added December 2026) ----
+opus48:
+  id: claude-opus-4-8
+  label: "Claude Opus 4.8"
+  price_in_per_mtok: 5.00
+  price_out_per_mtok: 25.00
+  max_tokens: 16000
+  thinking: adaptive           # off unless sent explicitly
+
+sonnet46:
+  id: claude-sonnet-4-6
+  label: "Claude Sonnet 4.6"
+  price_in_per_mtok: 3.00
+  price_out_per_mtok: 15.00
+  max_tokens: 16000
+  thinking: adaptive

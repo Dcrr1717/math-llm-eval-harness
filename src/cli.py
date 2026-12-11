@@ -40,6 +40,11 @@ def cmd_run(args):
         sys.exit(2)  # non-zero so `&&` chains and scripts/run_all.sh stop here
 
 
+def cmd_regrade(args):
+    from src.harness.regrade import regrade_all
+    regrade_all(dry_run=args.dry_run)
+
+
 def cmd_report(args):
     from src.harness.report import build_summary, print_summary
     print_summary(build_summary())
@@ -70,6 +75,11 @@ def main(argv=None):
     r.add_argument("--max-tokens", type=int, default=None,
                    help="override max_tokens from config/models.yaml")
     r.set_defaults(func=cmd_run)
+
+    rg = sub.add_parser("regrade", help="re-grade every raw record from its saved "
+                                        "output_text with the current grader (offline)")
+    rg.add_argument("--dry-run", action="store_true", help="report flips, change nothing")
+    rg.set_defaults(func=cmd_regrade)
 
     rp = sub.add_parser("report", help="aggregate raw results")
     rp.set_defaults(func=cmd_report)

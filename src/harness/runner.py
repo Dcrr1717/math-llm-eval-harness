@@ -145,6 +145,9 @@ def run(
             "latency_s": comp["latency_s"],
             "stop_reason": comp.get("stop_reason", ""),
             "from_cache": from_cache,
+            # when the API was actually called (empty for responses cached before
+            # December 2026, which did not record it)
+            "ts": comp.get("ts", ""),
             "output_text": comp["text"],
         }
 

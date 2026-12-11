@@ -1,10 +1,10 @@
 {
   "overall": {
-    "count": 1704,
-    "accuracy": 0.9835680751173709,
-    "cost_usd": 14.2740186,
-    "avg_latency_s": 6.814077550396673,
-    "tokens_out": 1781038
+    "count": 2793,
+    "accuracy": 0.9684926602219835,
+    "cost_usd": 67.1609736,
+    "avg_latency_s": 21.110139166203357,
+    "tokens_out": 7454148
   },
   "models": {
     "haiku": {
@@ -27,6 +27,34 @@
       "cost_usd": 9.215344,
       "avg_latency_s": 7.459369190981691,
       "tokens_out": 442192
+    },
+    "fable52": {
+      "count": 250,
+      "accuracy": 1.0,
+      "cost_usd": 8.600944,
+      "avg_latency_s": 7.615073141098023,
+      "tokens_out": 205651
+    },
+    "opus5": {
+      "count": 280,
+      "accuracy": 0.9964285714285714,
+      "cost_usd": 13.63932,
+      "avg_latency_s": 21.96377197589193,
+      "tokens_out": 535601
+    },
+    "sonnet5": {
+      "count": 280,
+      "accuracy": 0.9678571428571429,
+      "cost_usd": 11.779288,
+      "avg_latency_s": 37.565714445284435,
+      "tokens_out": 1167957
+    },
+    "haiku45": {
+      "count": 279,
+      "accuracy": 0.8207885304659498,
+      "cost_usd": 18.867403,
+      "avg_latency_s": 103.14482459543426,
+      "tokens_out": 3763901
     }
   },
   "by_dataset": {
@@ -118,6 +146,70 @@
         "cost_usd": 5.523808,
         "avg_latency_s": 16.164299906094868,
         "tokens_out": 272267
+      }
+    },
+    "fable52": {
+      "math": {
+        "count": 200,
+        "accuracy": 1.0,
+        "cost_usd": 4.974432,
+        "avg_latency_s": 5.468722425699234,
+        "tokens_out": 116296
+      },
+      "private": {
+        "count": 50,
+        "accuracy": 1.0,
+        "cost_usd": 3.626512,
+        "avg_latency_s": 16.200476002693176,
+        "tokens_out": 89355
+      }
+    },
+    "opus5": {
+      "math": {
+        "count": 200,
+        "accuracy": 0.995,
+        "cost_usd": 4.047045,
+        "avg_latency_s": 9.236266919374465,
+        "tokens_out": 153897
+      },
+      "private": {
+        "count": 80,
+        "accuracy": 1.0,
+        "cost_usd": 9.592275,
+        "avg_latency_s": 53.78253461718559,
+        "tokens_out": 381704
+      }
+    },
+    "sonnet5": {
+      "math": {
+        "count": 200,
+        "accuracy": 0.98,
+        "cost_usd": 2.666408,
+        "avg_latency_s": 11.924949588775634,
+        "tokens_out": 258656
+      },
+      "private": {
+        "count": 80,
+        "accuracy": 0.9375,
+        "cost_usd": 9.11288,
+        "avg_latency_s": 101.66762658655644,
+        "tokens_out": 909301
+      }
+    },
+    "haiku45": {
+      "math": {
+        "count": 200,
+        "accuracy": 0.935,
+        "cost_usd": 3.99936,
+        "avg_latency_s": 29.816373316049575,
+        "tokens_out": 792305
+      },
+      "private": {
+        "count": 79,
+        "accuracy": 0.5316455696202531,
+        "cost_usd": 14.868043,
+        "avg_latency_s": 288.7864734040031,
+        "tokens_out": 2971596
       }
     }
   },
@@ -736,14 +828,498 @@
         "avg_latency_s": 23.0492375559277,
         "tokens_out": 45292
       }
+    },
+    "fable52": {
+      "Intermediate Algebra": {
+        "count": 30,
+        "accuracy": 1.0,
+        "cost_usd": 1.049496,
+        "avg_latency_s": 7.434260781606039,
+        "tokens_out": 25015
+      },
+      "Prealgebra": {
+        "count": 22,
+        "accuracy": 1.0,
+        "cost_usd": 0.318632,
+        "avg_latency_s": 3.373416304588318,
+        "tokens_out": 7011
+      },
+      "Precalculus": {
+        "count": 28,
+        "accuracy": 1.0,
+        "cost_usd": 0.945936,
+        "avg_latency_s": 6.9967407158442905,
+        "tokens_out": 22357
+      },
+      "Geometry": {
+        "count": 33,
+        "accuracy": 1.0,
+        "cost_usd": 0.981928,
+        "avg_latency_s": 6.460198012265292,
+        "tokens_out": 22765
+      },
+      "Algebra": {
+        "count": 20,
+        "accuracy": 1.0,
+        "cost_usd": 0.28664,
+        "avg_latency_s": 3.516495096683502,
+        "tokens_out": 6597
+      },
+      "Counting & Probability": {
+        "count": 28,
+        "accuracy": 1.0,
+        "cost_usd": 0.593656,
+        "avg_latency_s": 4.805815262453897,
+        "tokens_out": 13726
+      },
+      "Number Theory": {
+        "count": 39,
+        "accuracy": 1.0,
+        "cost_usd": 0.798144,
+        "avg_latency_s": 4.679833314357659,
+        "tokens_out": 18825
+      },
+      "number-theory": {
+        "count": 6,
+        "accuracy": 1.0,
+        "cost_usd": 0.365688,
+        "avg_latency_s": 13.75605340798696,
+        "tokens_out": 8999
+      },
+      "linear-algebra": {
+        "count": 5,
+        "accuracy": 1.0,
+        "cost_usd": 0.291856,
+        "avg_latency_s": 12.407003450393677,
+        "tokens_out": 7180
+      },
+      "group-theory": {
+        "count": 2,
+        "accuracy": 1.0,
+        "cost_usd": 0.136016,
+        "avg_latency_s": 14.625219225883484,
+        "tokens_out": 3359
+      },
+      "combinatorics": {
+        "count": 12,
+        "accuracy": 1.0,
+        "cost_usd": 0.983224,
+        "avg_latency_s": 18.20481103658676,
+        "tokens_out": 24294
+      },
+      "game-theory": {
+        "count": 1,
+        "accuracy": 1.0,
+        "cost_usd": 0.037544,
+        "avg_latency_s": 8.418567657470703,
+        "tokens_out": 902
+      },
+      "probability": {
+        "count": 6,
+        "accuracy": 1.0,
+        "cost_usd": 0.456208,
+        "avg_latency_s": 16.07495939731598,
+        "tokens_out": 11241
+      },
+      "graph-theory": {
+        "count": 5,
+        "accuracy": 1.0,
+        "cost_usd": 0.247672,
+        "avg_latency_s": 11.23240613937378,
+        "tokens_out": 6075
+      },
+      "analysis": {
+        "count": 6,
+        "accuracy": 1.0,
+        "cost_usd": 0.413976,
+        "avg_latency_s": 15.646722753842672,
+        "tokens_out": 10200
+      },
+      "algebra": {
+        "count": 1,
+        "accuracy": 1.0,
+        "cost_usd": 0.026072,
+        "avg_latency_s": 7.07452392578125,
+        "tokens_out": 629
+      },
+      "topology": {
+        "count": 6,
+        "accuracy": 1.0,
+        "cost_usd": 0.668256,
+        "avg_latency_s": 25.959846059481304,
+        "tokens_out": 16476
+      }
+    },
+    "opus5": {
+      "Prealgebra": {
+        "count": 22,
+        "accuracy": 1.0,
+        "cost_usd": 0.258975,
+        "avg_latency_s": 5.216830036856911,
+        "tokens_out": 9413
+      },
+      "Intermediate Algebra": {
+        "count": 30,
+        "accuracy": 1.0,
+        "cost_usd": 0.85896,
+        "avg_latency_s": 13.958007701237996,
+        "tokens_out": 33148
+      },
+      "Precalculus": {
+        "count": 28,
+        "accuracy": 1.0,
+        "cost_usd": 0.74513,
+        "avg_latency_s": 11.570484782968249,
+        "tokens_out": 28525
+      },
+      "Geometry": {
+        "count": 33,
+        "accuracy": 0.9696969696969697,
+        "cost_usd": 0.87625,
+        "avg_latency_s": 11.764143539197518,
+        "tokens_out": 33280
+      },
+      "Algebra": {
+        "count": 20,
+        "accuracy": 1.0,
+        "cost_usd": 0.2323,
+        "avg_latency_s": 5.1752421140670775,
+        "tokens_out": 8731
+      },
+      "Counting & Probability": {
+        "count": 28,
+        "accuracy": 1.0,
+        "cost_usd": 0.45970500000000003,
+        "avg_latency_s": 7.563981873648507,
+        "tokens_out": 17284
+      },
+      "Number Theory": {
+        "count": 39,
+        "accuracy": 1.0,
+        "cost_usd": 0.615725,
+        "avg_latency_s": 7.339903758122371,
+        "tokens_out": 23516
+      },
+      "number-theory": {
+        "count": 16,
+        "accuracy": 1.0,
+        "cost_usd": 1.402965,
+        "avg_latency_s": 40.2941465228796,
+        "tokens_out": 55743
+      },
+      "linear-algebra": {
+        "count": 11,
+        "accuracy": 1.0,
+        "cost_usd": 0.748415,
+        "avg_latency_s": 31.15572877363725,
+        "tokens_out": 29687
+      },
+      "group-theory": {
+        "count": 4,
+        "accuracy": 1.0,
+        "cost_usd": 0.22294999999999998,
+        "avg_latency_s": 23.66244900226593,
+        "tokens_out": 8841
+      },
+      "combinatorics": {
+        "count": 24,
+        "accuracy": 1.0,
+        "cost_usd": 4.786765,
+        "avg_latency_s": 86.98844177524249,
+        "tokens_out": 190896
+      },
+      "game-theory": {
+        "count": 1,
+        "accuracy": 1.0,
+        "cost_usd": 0.04528000000000001,
+        "avg_latency_s": 20.66659903526306,
+        "tokens_out": 1775
+      },
+      "probability": {
+        "count": 6,
+        "accuracy": 1.0,
+        "cost_usd": 0.52922,
+        "avg_latency_s": 38.00667099157969,
+        "tokens_out": 21007
+      },
+      "graph-theory": {
+        "count": 5,
+        "accuracy": 1.0,
+        "cost_usd": 0.22946999999999998,
+        "avg_latency_s": 20.83792018890381,
+        "tokens_out": 9064
+      },
+      "analysis": {
+        "count": 6,
+        "accuracy": 1.0,
+        "cost_usd": 0.7662,
+        "avg_latency_s": 59.34406582514445,
+        "tokens_out": 30501
+      },
+      "algebra": {
+        "count": 1,
+        "accuracy": 1.0,
+        "cost_usd": 0.02086,
+        "avg_latency_s": 9.234514474868774,
+        "tokens_out": 812
+      },
+      "topology": {
+        "count": 6,
+        "accuracy": 1.0,
+        "cost_usd": 0.8401500000000001,
+        "avg_latency_s": 69.10264575481415,
+        "tokens_out": 33378
+      }
+    },
+    "sonnet5": {
+      "Intermediate Algebra": {
+        "count": 30,
+        "accuracy": 0.9666666666666667,
+        "cost_usd": 0.6379239999999999,
+        "avg_latency_s": 18.593591976165772,
+        "tokens_out": 62582
+      },
+      "Prealgebra": {
+        "count": 22,
+        "accuracy": 1.0,
+        "cost_usd": 0.06878999999999999,
+        "avg_latency_s": 2.900902022014965,
+        "tokens_out": 5933
+      },
+      "Precalculus": {
+        "count": 28,
+        "accuracy": 0.9285714285714286,
+        "cost_usd": 0.445992,
+        "avg_latency_s": 13.75907154594149,
+        "tokens_out": 43319
+      },
+      "Geometry": {
+        "count": 33,
+        "accuracy": 0.9696969696969697,
+        "cost_usd": 0.8383999999999999,
+        "avg_latency_s": 23.095082311919242,
+        "tokens_out": 82070
+      },
+      "Algebra": {
+        "count": 20,
+        "accuracy": 1.0,
+        "cost_usd": 0.0709,
+        "avg_latency_s": 3.211391735076904,
+        "tokens_out": 6529
+      },
+      "Counting & Probability": {
+        "count": 28,
+        "accuracy": 1.0,
+        "cost_usd": 0.284262,
+        "avg_latency_s": 9.352514905588967,
+        "tokens_out": 27322
+      },
+      "Number Theory": {
+        "count": 39,
+        "accuracy": 1.0,
+        "cost_usd": 0.32014,
+        "avg_latency_s": 7.432624162771763,
+        "tokens_out": 30901
+      },
+      "number-theory": {
+        "count": 16,
+        "accuracy": 1.0,
+        "cost_usd": 1.165996,
+        "avg_latency_s": 62.20126424729824,
+        "tokens_out": 116224
+      },
+      "linear-algebra": {
+        "count": 11,
+        "accuracy": 1.0,
+        "cost_usd": 0.9061859999999999,
+        "avg_latency_s": 72.45018345659429,
+        "tokens_out": 90369
+      },
+      "group-theory": {
+        "count": 4,
+        "accuracy": 1.0,
+        "cost_usd": 0.20498,
+        "avg_latency_s": 41.93782079219818,
+        "tokens_out": 20421
+      },
+      "combinatorics": {
+        "count": 24,
+        "accuracy": 0.9166666666666666,
+        "cost_usd": 2.968646,
+        "avg_latency_s": 104.08433640996616,
+        "tokens_out": 296290
+      },
+      "game-theory": {
+        "count": 1,
+        "accuracy": 1.0,
+        "cost_usd": 0.025022,
+        "avg_latency_s": 19.245481252670288,
+        "tokens_out": 2466
+      },
+      "probability": {
+        "count": 6,
+        "accuracy": 0.8333333333333334,
+        "cost_usd": 1.025688,
+        "avg_latency_s": 145.3331348101298,
+        "tokens_out": 102407
+      },
+      "graph-theory": {
+        "count": 5,
+        "accuracy": 1.0,
+        "cost_usd": 0.17465799999999998,
+        "avg_latency_s": 30.911940145492554,
+        "tokens_out": 17351
+      },
+      "analysis": {
+        "count": 6,
+        "accuracy": 1.0,
+        "cost_usd": 0.71,
+        "avg_latency_s": 101.57513908545177,
+        "tokens_out": 70853
+      },
+      "algebra": {
+        "count": 1,
+        "accuracy": 1.0,
+        "cost_usd": 0.016724,
+        "avg_latency_s": 13.189900159835815,
+        "tokens_out": 1650
+      },
+      "topology": {
+        "count": 6,
+        "accuracy": 0.6666666666666666,
+        "cost_usd": 1.9149800000000001,
+        "avg_latency_s": 334.5029664039612,
+        "tokens_out": 191270
+      }
+    },
+    "haiku45": {
+      "Intermediate Algebra": {
+        "count": 30,
+        "accuracy": 0.9666666666666667,
+        "cost_usd": 0.81518,
+        "avg_latency_s": 38.98976101875305,
+        "tokens_out": 161876
+      },
+      "Precalculus": {
+        "count": 28,
+        "accuracy": 0.8571428571428571,
+        "cost_usd": 0.682015,
+        "avg_latency_s": 34.68418432133539,
+        "tokens_out": 135223
+      },
+      "Prealgebra": {
+        "count": 22,
+        "accuracy": 0.9545454545454546,
+        "cost_usd": 0.238902,
+        "avg_latency_s": 16.655163049697876,
+        "tokens_out": 46895
+      },
+      "Algebra": {
+        "count": 20,
+        "accuracy": 0.9,
+        "cost_usd": 0.183034,
+        "avg_latency_s": 15.994347214698792,
+        "tokens_out": 36047
+      },
+      "Geometry": {
+        "count": 33,
+        "accuracy": 0.9090909090909091,
+        "cost_usd": 1.0346250000000001,
+        "avg_latency_s": 47.600022178707704,
+        "tokens_out": 205280
+      },
+      "Number Theory": {
+        "count": 39,
+        "accuracy": 1.0,
+        "cost_usd": 0.548489,
+        "avg_latency_s": 20.744326560925213,
+        "tokens_out": 108592
+      },
+      "Counting & Probability": {
+        "count": 28,
+        "accuracy": 0.9285714285714286,
+        "cost_usd": 0.497115,
+        "avg_latency_s": 27.010524017470225,
+        "tokens_out": 98392
+      },
+      "number-theory": {
+        "count": 16,
+        "accuracy": 0.625,
+        "cost_usd": 2.862678,
+        "avg_latency_s": 264.0075303018093,
+        "tokens_out": 572141
+      },
+      "linear-algebra": {
+        "count": 11,
+        "accuracy": 0.2727272727272727,
+        "cost_usd": 2.520735,
+        "avg_latency_s": 355.29924813183874,
+        "tokens_out": 503886
+      },
+      "group-theory": {
+        "count": 4,
+        "accuracy": 0.75,
+        "cost_usd": 0.554577,
+        "avg_latency_s": 217.76543706655502,
+        "tokens_out": 110832
+      },
+      "combinatorics": {
+        "count": 23,
+        "accuracy": 0.6086956521739131,
+        "cost_usd": 3.7833669999999997,
+        "avg_latency_s": 246.07720427927762,
+        "tokens_out": 756093
+      },
+      "game-theory": {
+        "count": 1,
+        "accuracy": 1.0,
+        "cost_usd": 0.09741399999999999,
+        "avg_latency_s": 145.9036009311676,
+        "tokens_out": 19448
+      },
+      "probability": {
+        "count": 6,
+        "accuracy": 0.5,
+        "cost_usd": 1.247145,
+        "avg_latency_s": 314.37234302361804,
+        "tokens_out": 249275
+      },
+      "graph-theory": {
+        "count": 5,
+        "accuracy": 0.6,
+        "cost_usd": 0.926061,
+        "avg_latency_s": 292.16959447860717,
+        "tokens_out": 185096
+      },
+      "analysis": {
+        "count": 6,
+        "accuracy": 0.5,
+        "cost_usd": 1.027216,
+        "avg_latency_s": 253.92709064483643,
+        "tokens_out": 205289
+      },
+      "algebra": {
+        "count": 1,
+        "accuracy": 1.0,
+        "cost_usd": 0.074975,
+        "avg_latency_s": 117.45809364318848,
+        "tokens_out": 14971
+      },
+      "topology": {
+        "count": 6,
+        "accuracy": 0.16666666666666666,
+        "cost_usd": 1.7738749999999999,
+        "avg_latency_s": 502.8125781615575,
+        "tokens_out": 354565
+      }
     }
   },
   "grade_methods": {
-    "exact": 1595,
+    "exact": 2597,
     "no-text": 5,
-    "numeric": 64,
+    "numeric": 82,
     "list": 1,
-    "symbolic": 11
+    "symbolic": 20
   },
   "datasets_present": [
     "gsm8k",
